@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acemi Tesisatçı taslak</title>
+<meta name="claude:search" content="İstanbul Anadolu yakasında hizmet veren bir su tesisatçısı için tek sayfalık web sitesi taslağı. Hizmetler, hizmet bölgeleri, çalışma adımları, sık sorulan sorular ve hemen ara bölümü içerir. "Başın düştü mü dara, Tesisatçı Nusret'i ara" sloganıyla açılır. Mavi su ve bakır boru temalı, çizimli bir yerel işletme sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: yerel esnaf sitesi, güven veren, net, telaşsız
+   IDEA bir tesisatçının servis aracındaki boyalı tabela ve iş fişi
+   PICTURE bakır boru hattı, vana ve damla; altta Anadolu yakası silueti ve deniz
+   COLOUR beyaz zemin, derin su mavisi alanlar, bakır vurgu, açık akuamarin destek
+   TYPE Archivo 800 başlık + Inter metin
+   LAYOUT laptop: başlık ve ara butonu üstte, çizim tam genişlikte altında; telefon: başlık, çizim, ara butonu, yapışkan ara çubuğu */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a2b);--ink:light-dark(#0c1b29,#e7f1f8);--mute:light-dark(#4a5b6a,#a6bccd);--sea:light-dark(#0b5fa5,#2f8fdb);--deep:light-dark(#08467c,#0b2d4b);--cu:light-dark(#c25a1f,#ee8a4e);--aq:light-dark(#e3f3f8,#0d2a40);--line:light-dark(#d5e2ea,#1d3c55);--ph:light-dark(#fff1b8,#5a4a0b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.yt{background:var(--ph);padding:0 .25em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{background:var(--ph);color:var(--ink);font-size:14px;padding:8px max(5vw,16px);text-align:center}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:800 20px/1 Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;color:var(--mute)}
+.links a:hover{color:var(--sea)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--cu);color:#fff;font:700 17px/1 Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn svg{width:20px;height:20px}
+.hero{background:var(--aq);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero p.lead{font-size:18px;color:var(--mute);margin-top:16px;max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta small{display:block;width:100%;color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.facts div{border-top:2px solid var(--sea);padding-top:8px}
+.facts b{display:block;font:800 22px/1.1 Archivo,sans-serif;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.scene{display:block;width:100%;height:clamp(220px,30vw,360px);margin-top:28px}
+.sea{background:var(--deep);color:#e7f1f8}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-top:28px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.card svg{width:44px;height:44px}
+.card p{color:var(--mute);font-size:15.5px}
+.price{margin-top:auto;font-weight:600;font-size:15px;white-space:nowrap}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.head p{max-width:34em;color:var(--mute)}
+.sea .head p,.sea .mute{color:#a9c4da}
+.areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center;margin-top:28px}
+.map{width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:500}
+.chips li.on{background:#e7f1f8;color:#08467c}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px;counter-reset:s}
+.steps li{list-style:none;border-top:3px solid var(--cu);padding-top:12px}
+.steps li b{display:block;font:700 18px/1.2 Archivo,sans-serif;margin-bottom:6px}
+.steps li p{color:var(--mute);font-size:15.5px}
+.steps{padding:0}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--cu);font:800 22px/1 Archivo,sans-serif}
+details[open] summary::after{content:"−"}
+details p{margin-top:8px;color:var(--mute)}
+.contact{background:var(--cu);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+.contact .btn{background:#fff;color:#8f3d10}
+.contact .yt{color:#0c1b29}
+.tel{font:800 clamp(30px,5vw,52px)/1.05 Archivo,sans-serif;white-space:nowrap;display:block;margin:14px 0 18px;text-decoration:none}
+.info{display:grid;gap:14px;background:rgba(0,0,0,.16);border-radius:14px;padding:22px}
+.info div span{display:block;font-size:14px;opacity:.85}
+.info div b{font-weight:600}
+footer{background:#06192a;color:#a9c4da;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.bar{display:none}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.faq,.areas,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.links{display:none}.hero .top{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.facts b{font-size:18px}.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--deep)}.bar .btn{flex:1;justify-content:center}body{padding-bottom:72px}nav .btn{display:none}}
+@media(prefers-reduced-motion:no-preference){.drop{animation:fall 2.6s ease-in infinite}}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(120px);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="note">Taslak önizleme. <span class="yt">Sarı işaretli</span> yerler (telefon, adres, fiyat, rakamlar) yer tutucu ve tahmindir; gerçek bilgilerle değişecek.</div>
+
+<nav aria-label="Ana menü">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C11 10 7 15 7 20a9 9 0 0 0 18 0c0-5-4-10-9-17z" fill="var(--sea)"/><path d="M12 21a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Acemi Tesisatçı</a>
+  <div class="links"><a href="#hizmetler">Hizmetler</a><a href="#bolgeler">Bölgeler</a><a href="#nasil">Nasıl çalışırız</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></div>
+  <a class="btn" href="tel:+902165550000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Hemen ara</a>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Başın düştü mü dara, Tesisatçı Nusret'i ara!</h1>
+    <p class="lead"><b style="color:var(--ink)">Anadolu yakasında su tesisatı, aynı gün kapınızda.</b> Kaçak tespiti, tıkanıklık açma, tesisat yenileme ve petek temizliği. Kırmadan, dökmeden, işin başında fiyatı söyleyerek çalışıyoruz.</p>
+   </div>
+   <div class="cta">
+    <a class="btn" href="tel:+902165550000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="yt">0216 555 00 00</span></a>
+    <a class="btn ghost" href="https://wa.me/905550000000">WhatsApp'tan yaz</a>
+    <small>Telefon: <span class="yt">0216 555 00 00</span> · WhatsApp: <span class="yt">0555 000 00 00</span></small>
+    <div class="facts" style="width:100%">
+     <div><b class="yt">7/24</b><span>Acil hizmet</span></div>
+     <div><b class="yt">~45 dk</b><span>Ortalama varış</span></div>
+     <div><b class="yt">1 yıl</b><span>İşçilik garantisi</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bakır boru hattı, vana ve damlayan musluk; arkada Anadolu yakası silueti ve deniz">
+  <defs>
+   <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a06a"/><stop offset=".45" stop-color="#c25a1f"/><stop offset="1" stop-color="#7d3410"/></linearGradient>
+   <linearGradient id="cuv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0a06a"/><stop offset=".45" stop-color="#c25a1f"/><stop offset="1" stop-color="#7d3410"/></linearGradient>
+   <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccbe6"/><stop offset="1" stop-color="#5f9ec8"/></linearGradient>
+   <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f78c0"/><stop offset="1" stop-color="#08467c"/></linearGradient>
+   <linearGradient id="dr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#2f8fdb"/></linearGradient>
+  </defs>
+  <!-- uzak siluet: tepeler, minareler, Çamlıca kulesi -->
+  <path d="M0 250 C120 230 200 236 300 226 C420 214 520 232 640 222 C760 212 860 196 980 214 C1080 228 1140 222 1200 226 V300 H0Z" fill="url(#sk)" opacity=".75"/>
+  <g fill="#4d8bb6">
+   <rect x="905" y="120" width="10" height="100"/><rect x="898" y="150" width="24" height="10" rx="3"/><path d="M910 104 l6 16 h-12z"/>
+   <path d="M360 226 a34 34 0 0 1 68 0z"/><rect x="346" y="168" width="6" height="58"/><path d="M349 156 l4 12 h-8z"/><rect x="436" y="168" width="6" height="58"/><path d="M439 156 l4 12 h-8z"/>
+   <rect x="560" y="196" width="40" height="30"/><rect x="606" y="186" width="28" height="40"/><rect x="700" y="200" width="50" height="26"/><rect x="1040" y="196" width="36" height="30"/><rect x="160" y="204" width="44" height="22"/>
+  </g>
+  <!-- Kız Kulesi -->
+  <g transform="translate(250 0)"><rect x="-20" y="262" width="40" height="12" fill="#3a76a3"/><rect x="-10" y="226" width="20" height="38" fill="#3a76a3"/><path d="M-12 226 L0 204 L12 226Z" fill="#2c6290"/><rect x="-4" y="236" width="8" height="10" fill="#cfe8f7"/></g>
+  <path d="M0 270 C200 260 400 280 600 268 C800 256 1000 276 1200 266 V360 H0Z" fill="url(#wt)"/>
+  <g stroke="#6fb3e3" stroke-width="2" opacity=".5" fill="none"><path d="M60 300 h60M300 318 h90M540 296 h50M820 322 h80M1040 304 h70"/></g>
+  <!-- boru hattı -->
+  <g>
+   <rect x="-10" y="96" width="560" height="30" fill="url(#cu)"/>
+   <path d="M550 96 h20 a60 60 0 0 1 60 60 v6 h-30 v-6 a30 30 0 0 0 -30 -30 h-20z" fill="url(#cuv)"/>
+   <rect x="600" y="160" width="30" height="90" fill="url(#cuv)"/>
+   <rect x="594" y="240" width="42" height="14" rx="3" fill="#8a3a12"/>
+   <rect x="740" y="60" width="30" height="140" fill="url(#cuv)"/>
+   <path d="M740 200 v20 a40 40 0 0 0 40 40 h430 v30 H780 a70 70 0 0 1 -70 -70 v-20z" fill="url(#cu)" transform="translate(30 0)"/>
+   <g fill="#8a3a12"><rect x="150" y="90" width="14" height="42" rx="3"/><rect x="420" y="90" width="14" height="42" rx="3"/><rect x="734" y="120" width="42" height="14" rx="3"/><rect x="960" y="254" width="14" height="42" rx="3"/></g>
+   <!-- vana -->
+   <g transform="translate(290 111)"><rect x="-26" y="-22" width="52" height="44" rx="8" fill="#7d3410"/><rect x="-6" y="-48" width="12" height="28" fill="#5c5c5c"/><rect x="-40" y="-60" width="80" height="16" rx="8" fill="#d63b2a"/><rect x="-40" y="-60" width="80" height="6" rx="3" fill="#ff7a5c"/></g>
+   <!-- musluk -->
+   <g transform="translate(755 60)"><rect x="-26" y="-26" width="52" height="26" rx="6" fill="#b8c4cc"/><rect x="-26" y="-26" width="52" height="8" rx="4" fill="#e3eaef"/><path d="M26 -18 h60 a24 24 0 0 1 24 24 v12 h-20 v-10 a8 8 0 0 0 -8 -8 h-56z" fill="#b8c4cc"/><rect x="-8" y="-46" width="16" height="22" fill="#9aa7b0"/><rect x="-30" y="-56" width="60" height="12" rx="6" fill="#0b5fa5"/></g>
+   <g class="drop" transform="translate(855 92)"><path d="M0 0 C-8 12 -12 18 -12 24 a12 12 0 0 0 24 0 c0 -6 -4 -12 -12 -24z" fill="url(#dr)"/><path d="M-5 26 a6 6 0 0 0 5 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+  </g>
+  <!-- İngiliz anahtarı -->
+  <g transform="translate(1060 150) rotate(-28)"><rect x="-90" y="-11" width="150" height="22" rx="11" fill="#5f6d78"/><rect x="-90" y="-11" width="150" height="7" rx="4" fill="#9aa9b4"/><path d="M60 -30 h44 v22 h-22 v16 h22 v22 h-44z" fill="#5f6d78"/><path d="M60 -30 h44 v7 h-44z" fill="#9aa9b4"/></g>
+ </svg>
+</header>
+
+<section class="band" id="hizmetler">
+ <div class="wrap">
+  <div class="head"><h2>Hizmetlerimiz</h2><p>Evler, apartmanlar ve küçük işletmeler için. Fiyatlar keşif sonrası netleşir, aşağıdakiler <span class="yt">tahmini başlangıç</span> rakamlarıdır.</p></div>
+  <div class="grid" id="svc"></div>
+ </div>
+</section>
+
+<section class="band sea" id="bolgeler">
+ <div class="wrap">
+  <div class="head"><h2>Hizmet verdiğimiz ilçeler</h2><p>Anadolu yakasının tamamına gidiyoruz. Merkezimize yakın ilçelere daha hızlı ulaşırız.</p></div>
+  <div class="areas">
+   <svg class="map" viewBox="0 0 420 300" role="img" aria-label="Anadolu yakası ilçelerinin kabaca yerleşimini gösteren şema">
+    <path d="M0 0 H90 C80 60 60 110 70 170 C78 220 50 260 40 300 H0Z" fill="#0b5fa5" opacity=".55"/>
+    <text x="16" y="150" fill="#a9c4da" font-size="13" font-family="Inter" transform="rotate(-90 22 150)">Boğaz</text>
+    <path d="M70 300 C140 290 260 296 420 280 V300Z" fill="#0b5fa5" opacity=".55"/>
+    <text x="300" y="296" fill="#a9c4da" font-size="12" font-family="Inter">Marmara</text>
+    <g id="dots"></g>
+   </svg>
+   <div>
+    <ul class="chips" id="ilce"></ul>
+    <p class="mute" style="margin-top:16px;font-size:15px">Açık renkli ilçeler <span class="yt">merkeze yakın, tahmini 30 dakikada varış</span>. Liste tahminidir, gerçek hizmet alanıyla güncellenecek.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="nasil">
+ <div class="wrap">
+  <h2>Nasıl çalışırız</h2>
+  <ol class="steps">
+   <li><b>Arayın ya da yazın</b><p>Sorunu kısaca anlatın, mümkünse fotoğraf gönderin.</p></li>
+   <li><b>Ustamız gelir</b><p>Size uygun saatte ya da acil durumda hemen yola çıkarız.</p></li>
+   <li><b>Fiyatı önce söyleriz</b><p>Keşiften sonra işe başlamadan net fiyat veririz, sürpriz yok.</p></li>
+   <li><b>Temiz teslim</b><p>İş bitince alanı temizler, garantisini yazılı veririz.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="sss" style="background:var(--aq)">
+ <div class="wrap faq">
+  <div><h2>Sık sorulan sorular</h2><p style="color:var(--mute);margin-top:12px">Cevabını bulamadığınız bir şey varsa arayın, telefonda yardımcı olalım.</p><p style="margin-top:12px;font-size:14px"><span class="yt">Cevaplar tahminidir; keşif ücreti, gece ücreti, garanti ve ödeme kuralları işletmeye göre düzeltilecek.</span></p></div>
+  <div id="faq"></div>
+ </div>
+</section>
+
+<section class="band contact" id="iletisim">
+ <div class="wrap">
+  <div>
+   <h2>Başın düştü mü dara, Tesisatçı Nusret'i ara!</h2>
+   <a class="tel" href="tel:+902165550000"><span class="yt">0216 555 00 00</span></a>
+   <div class="cta"><a class="btn" href="tel:+902165550000">Şimdi ara</a><a class="btn ghost" href="https://wa.me/905550000000">WhatsApp</a></div>
+  </div>
+  <div class="info">
+   <div><span>Adres</span><b class="yt">Örnek Mah. Tesisat Sok. No: 1, Kadıköy / İstanbul</b></div>
+   <div><span>Çalışma saatleri</span><b><span class="yt">Her gün 08.00 – 22.00, acil çağrılar 7/24</span></b></div>
+   <div><span>E-posta</span><b class="yt">info@acemitesisatci.com</b></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+ <div class="wrap">
+  <span>© 2026 Acemi Tesisatçı · acemitesisatci.com</span>
+  <span>Kadıköy, Üsküdar, Ataşehir, Maltepe, Kartal, Pendik ve tüm Anadolu yakası</span>
+ </div>
+</footer>
+
+<div class="bar"><a class="btn" href="tel:+902165550000">Hemen ara</a><a class="btn ghost" style="color:#fff" href="https://wa.me/905550000000">WhatsApp</a></div>
+
+<script>
+{
+const ic={
+ drop:'<path d="M22 4C15 14 10 20 10 27a12 12 0 0 0 24 0c0-7-5-13-12-23z" fill="var(--sea)"/><circle cx="31" cy="12" r="6" fill="none" stroke="var(--cu)" stroke-width="3"/><path d="M35 16l5 5" stroke="var(--cu)" stroke-width="3" stroke-linecap="round"/>',
+ clog:'<path d="M8 10h28v8H8z" fill="var(--cu)"/><path d="M14 18v16a8 8 0 0 0 16 0V18" fill="none" stroke="var(--cu)" stroke-width="5"/><path d="M22 2v20" stroke="var(--sea)" stroke-width="4" stroke-linecap="round"/><path d="M16 16l6 6 6-6" fill="none" stroke="var(--sea)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+ pipe:'<path d="M4 14h20a10 10 0 0 1 10 10v16" fill="none" stroke="var(--cu)" stroke-width="7"/><rect x="12" y="9" width="5" height="10" fill="var(--sea)"/><rect x="29" y="28" width="10" height="5" fill="var(--sea)"/>',
+ heat:'<g fill="var(--cu)"><rect x="6" y="10" width="6" height="26" rx="3"/><rect x="15" y="10" width="6" height="26" rx="3"/><rect x="24" y="10" width="6" height="26" rx="3"/><rect x="33" y="10" width="6" height="26" rx="3"/></g><path d="M4 38h38" stroke="var(--sea)" stroke-width="3"/>',
+ tap:'<rect x="6" y="8" width="18" height="10" rx="3" fill="var(--sea)"/><path d="M24 12h8a6 6 0 0 1 6 6v4h-6v-3h-8z" fill="var(--sea)"/><path d="M35 28c-2 3-3 5-3 6a3 3 0 0 0 6 0c0-1-1-3-3-6z" fill="var(--cu)"/><rect x="12" y="2" width="6" height="7" fill="var(--cu)"/>',
+ wc:'<path d="M10 6h14v14H10z" fill="var(--sea)"/><path d="M6 20h30a0 0 0 0 1 0 0c0 8-7 14-15 14S6 28 6 20z" fill="var(--cu)"/><rect x="14" y="34" width="14" height="6" fill="var(--cu)"/>',
+ heater:'<rect x="10" y="4" width="24" height="34" rx="6" fill="var(--sea)"/><circle cx="22" cy="18" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 38v4M28 38v4" stroke="var(--cu)" stroke-width="4"/>',
+ cam:'<rect x="4" y="14" width="26" height="16" rx="4" fill="var(--sea)"/><path d="M30 18l10-5v18l-10-5z" fill="var(--cu)"/><circle cx="17" cy="22" r="4" fill="#fff"/>'
+};
+const svc=[
+ ['drop','Su kaçağı tespiti','Termal kamera ve akustik dinleme cihazıyla kaçağın yerini kırmadan buluruz. Duvarı ve fayansı yalnızca gereken noktada açarız.','650 TL’den'],
+ ['clog','Tıkanıklık açma','Lavabo, gider, tuvalet ve mutfak tıkanıklıklarını robot ya da yaylı makineyle açarız. Kanal açma da yapılır.','500 TL’den'],
+ ['pipe','Tesisat yenileme','Eskiyen demir boruları PPR ya da kompozit borularla yeniler, tüm daire veya banyo tesisatını baştan kurarız.','Keşifle'],
+ ['heat','Petek temizliği','Kombi ve peteklerde biriken çamuru makineyle temizleriz. Isınma artar, doğalgaz faturası düşer.','1.500 TL’den'],
+ ['tap','Musluk ve batarya','Damlayan musluk, bozuk batarya, ankastre ve duş seti değişimi, montajı ve tamiri.','400 TL’den'],
+ ['wc','Klozet ve rezervuar','Gömme ve dışarıdan rezervuar arızaları, iç takım değişimi, klozet montajı.','450 TL’den'],
+ ['heater','Şofben ve termosifon','Su ısıtıcılarının su bağlantısı, montajı ve sökümü.','Keşifle'],
+ ['cam','Kameralı gider kontrolü','Gider borularının içini kamerayla görüntüleyip kırık ve tıkanma noktasını tespit ederiz.','900 TL’den']
+];
+document.getElementById('svc').innerHTML=svc.map(([i,t,d,p])=>`<article class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><span class="price"><span class="yt">${p}</span></span></article>`).join('');
+
+const ilce=[
+ ['Üsküdar',110,90,1],['Kadıköy',120,190,1],['Ataşehir',190,150,1],['Ümraniye',200,95,1],['Maltepe',200,225,1],
+ ['Beykoz',150,30,0],['Çekmeköy',270,80,0],['Sancaktepe',275,140,0],['Kartal',265,245,0],['Sultanbeyli',330,170,0],
+ ['Pendik',335,255,0],['Tuzla',395,262,0],['Şile',380,40,0],['Adalar',190,282,0]
+];
+document.getElementById('ilce').innerHTML=ilce.map(([n,,,o])=>`<li class="${o?'on':''}">${n}</li>`).join('');
+document.getElementById('dots').innerHTML=ilce.map(([n,x,y,o])=>`<circle cx="${x}" cy="${y}" r="${o?7:5}" fill="${o?'#e7f1f8':'#5f9ec8'}"/><text x="${x+10}" y="${y+4}" font-size="12" font-family="Inter" fill="${o?'#ffffff':'#a9c4da'}" style="paint-order:stroke;stroke:#08467c;stroke-width:3px">${n}</text>`).join('');
+
+const faq=[
+ ['Kaçak tespiti için duvarı kırıyor musunuz?','Hayır. Önce cihazla kaçağın yerini buluyoruz, sonra yalnızca o noktayı açıyoruz. Çoğu işte tek bir fayans ya da küçük bir alan açılır.'],
+ ['Fiyatı ne zaman öğrenirim?','Usta yerinde baktıktan sonra, işe başlamadan önce. Onay vermezseniz yalnızca keşif ücreti alınır; keşif ücreti iş yapılırsa düşülür.'],
+ ['Gece ya da hafta sonu geliyor musunuz?','Evet, acil su kaçağı ve taşma gibi durumlarda 7/24 çalışıyoruz. Gece çağrılarında ek ücret olabilir, telefonda söylenir.'],
+ ['Yaptığınız işe garanti veriyor musunuz?','İşçiliğe yazılı garanti veriyoruz. Takılan parçalar üretici garantisiyle gelir.'],
+ ['Sigorta şirketi için rapor veriyor musunuz?','Su hasarı durumunda kaçağın yerini ve nedenini gösteren fotoğraflı tespit raporu hazırlayabiliyoruz.'],
+ ['Ödeme nasıl yapılır?','Nakit, havale ve kredi kartıyla ödeyebilirsiniz.']
+];
+document.getElementById('faq').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
