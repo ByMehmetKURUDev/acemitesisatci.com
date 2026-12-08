@@ -167,7 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band" id="hizmetler">
  <div class="wrap">
-  <div class="head"><h2>Hizmetlerimiz</h2><p>Evler, apartmanlar ve küçük işletmeler için. Fiyat işin durumuna göre değişir; ustamız yerinde bakıp işe başlamadan net fiyat verir.</p></div>
+  <div class="head"><h2>Hizmetlerimiz</h2><p>Evler, apartmanlar ve küçük işletmeler için. Anadolu yakasının her yerine geliyoruz.</p></div>
   <div class="grid" id="svc"></div>
  </div>
 </section>
@@ -247,16 +247,16 @@ const ic={
  cam:'<rect x="4" y="14" width="26" height="16" rx="4" fill="var(--sea)"/><path d="M30 18l10-5v18l-10-5z" fill="var(--cu)"/><circle cx="17" cy="22" r="4" fill="#fff"/>'
 };
 const svc=[
- ['drop','Su kaçağı tespiti','Termal kamera ve akustik dinleme cihazıyla kaçağın yerini kırmadan buluruz. Duvarı ve fayansı yalnızca gereken noktada açarız.','Fiyat için arayın'],
- ['clog','Tıkanıklık açma','Lavabo, gider, tuvalet ve mutfak tıkanıklıklarını robot ya da yaylı makineyle açarız. Kanal açma da yapılır.','Fiyat için arayın'],
- ['pipe','Tesisat yenileme','Eskiyen demir boruları PPR ya da kompozit borularla yeniler, tüm daire veya banyo tesisatını baştan kurarız.','Fiyat için arayın'],
- ['heat','Petek temizliği','Kombi ve peteklerde biriken çamuru makineyle temizleriz. Isınma artar, doğalgaz faturası düşer.','Fiyat için arayın'],
- ['tap','Musluk ve batarya','Damlayan musluk, bozuk batarya, ankastre ve duş seti değişimi, montajı ve tamiri.','Fiyat için arayın'],
- ['wc','Klozet ve rezervuar','Gömme ve dışarıdan rezervuar arızaları, iç takım değişimi, klozet montajı.','Fiyat için arayın'],
- ['heater','Şofben ve termosifon','Su ısıtıcılarının su bağlantısı, montajı ve sökümü.','Fiyat için arayın'],
- ['cam','Kameralı gider kontrolü','Gider borularının içini kamerayla görüntüleyip kırık ve tıkanma noktasını tespit ederiz.','Fiyat için arayın']
+ ['drop','Su kaçağı tespiti','Termal kamera ve akustik dinleme cihazıyla kaçağın yerini kırmadan buluruz. Duvarı ve fayansı yalnızca gereken noktada açarız.'],
+ ['clog','Tıkanıklık açma','Lavabo, gider, tuvalet ve mutfak tıkanıklıklarını robot ya da yaylı makineyle açarız. Kanal açma da yapılır.'],
+ ['pipe','Tesisat yenileme','Eskiyen demir boruları PPR ya da kompozit borularla yeniler, tüm daire veya banyo tesisatını baştan kurarız.'],
+ ['heat','Petek temizliği','Kombi ve peteklerde biriken çamuru makineyle temizleriz. Isınma artar, doğalgaz faturası düşer.'],
+ ['tap','Musluk ve batarya','Damlayan musluk, bozuk batarya, ankastre ve duş seti değişimi, montajı ve tamiri.'],
+ ['wc','Klozet ve rezervuar','Gömme ve dışarıdan rezervuar arızaları, iç takım değişimi, klozet montajı.'],
+ ['heater','Şofben ve termosifon','Su ısıtıcılarının su bağlantısı, montajı ve sökümü.'],
+ ['cam','Kameralı gider kontrolü','Gider borularının içini kamerayla görüntüleyip kırık ve tıkanma noktasını tespit ederiz.']
 ];
-document.getElementById('svc').innerHTML=svc.map(([i,t,d,p])=>`<article class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><a class="price" href="tel:+905413541563">${p}</a></article>`).join('');
+document.getElementById('svc').innerHTML=svc.map(([i,t,d])=>`<article class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
 
 const ilce=[
  ['Üsküdar',110,90,1],['Kadıköy',120,190,1],['Ataşehir',190,150,1],['Ümraniye',200,95,1],['Maltepe',200,225,1],
