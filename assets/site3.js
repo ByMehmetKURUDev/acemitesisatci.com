@@ -44,11 +44,22 @@
       dots.forEach(function (d) { d.classList.toggle('on', +d.dataset.s === s); d.setAttribute('aria-current', +d.dataset.s === s ? 'step' : 'false'); });
       blip(s);
     };
-    if (!window.THREE || film.classList.contains('nogl')) {
-      // 3D yoksa: bölüm yazıları yine kaydırmayla değişsin
-      var lastS = -1;
-      addEventListener('scroll', function () { var s = Math.round(api.progress * 4); if (s !== lastS) { lastS = s; api.onStage(s); } }, { passive: true });
+    // 3D yüklenene kadar (ya da hiç yüklenemezse) bölüm yazıları kaydırmayla değişsin
+    var lastS = 0;
+    addEventListener('scroll', function () {
+      if (film.classList.contains('gl')) return;
+      var s = Math.round(api.progress * 4); if (s !== lastS) { lastS = s; api.onStage(s); }
+    }, { passive: true });
+    // 3D sahne ilk etkileşimde yüklenir: ilk açılış hızlı kalır, poster görüntüsü yerini tutar
+    var loaded = false, evs = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'];
+    function load3d() {
+      if (loaded) return; loaded = true;
+      evs.forEach(function (e) { removeEventListener(e, load3d); });
+      var t = document.createElement('script'); t.src = film.dataset.three;
+      t.onload = function () { var f = document.createElement('script'); f.src = film.dataset.film; document.body.appendChild(f); };
+      document.body.appendChild(t);
     }
+    evs.forEach(function (e) { addEventListener(e, load3d, { passive: true }); });
     api.onStage(0);
     dots.forEach(function (d) {
       d.addEventListener('click', function () {
@@ -58,13 +69,10 @@
     });
   }
 
-  /* ---- açılış yazısı ---- */
-  if (hasG && !reduce) {
-    gsap.from('.chap[data-s="0"] .ln > span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.09, delay: 0.25 });
-    gsap.from('.chap[data-s="0"] .fade, .rail, .topnav', { opacity: 0, y: 14, duration: 1, ease: 'power2.out', stagger: 0.08, delay: 0.7 });
-  }
 
-  /* ---- tesisat planı: kaydırdıkça çizilir ---- */
+  /* ---- tesisat planı: kaydırdıkça çizilir (kurulum boşta yapılır, ilk açılışı yavaşlatmasın) ---- */
+  function idle(fn) { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(fn, { timeout: 1200 }); }
+  idle(function () {
   var plan = document.querySelector('.plan svg');
   if (plan && hasG && !reduce) {
     var layers = ['walls', 'supply', 'drain', 'heat', 'leak'];
@@ -84,14 +92,23 @@
     setStep(0);
   }
 
+    ScrollTrigger.refresh();
+  });
   /* ---- bölüm girişleri ---- */
   if (hasG && !reduce) {
     gsap.utils.toArray('.rv').forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) return; // ilk ekrandakiler hemen görünsün
       gsap.from(el, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
     });
     gsap.utils.toArray('.big .ln > span').forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) return;
       gsap.from(el, { yPercent: 105, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
+  }
+
+  /* bölümler çizildikçe yükseklikler değişir; tetik noktalarını güncel tut */
+  if (hasG && window.ResizeObserver) {
+    var rt; new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(function () { ScrollTrigger.refresh(); }, 200); }).observe(document.body);
   }
 
   /* ---- hizmet satırları: imleçte ikon takip ---- */
