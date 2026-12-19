@@ -1,7 +1,7 @@
 /* Tesisatçı Nusret, sürüm 3: kaydırmayla ilerleyen sinematik 3D film.
-   Sahne: Anadolu yakasında gece, yağmur altında iki katlı bir apartman.
+   Sahne: Anadolu yakasında gece, yağmur altında iki katlı modern bir villa (havuz, bahçe, ahşap teras).
    5 durak: dış cephe > duvar içindeki kaçak > zemin altındaki gider ve robot > kombi ve petek > şehrin üstü.
-   İmleç binanın üstünde gezince "röntgen" merceği duvarların içini gösterir (ikinci canvas, CSS clip-path).
+   İmleç evin üstünde gezince "röntgen" merceği duvarların içini gösterir (ikinci canvas, CSS clip-path).
    Kaydırma: Lenis + GSAP ScrollTrigger (site3.js kurar, window.__film.progress'i besler). */
 (function () {
   var film = document.getElementById('film');
@@ -53,7 +53,7 @@
   var ground = new T.Mesh(new T.PlaneGeometry(220, 220), groundMat);
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.32; put(ground, BASE);
   var roadMat = M(0x0c131c, { roughness: 0.4, metalness: 0.2, transparent: true });
-  box(220, 0.02, 6, 0, -0.3, 9.5, roadMat, BASE); // ıslak yol
+  box(220, 0.02, 6, 0, -0.3, 15.8, roadMat, BASE); // ıslak yol
   var grid = new T.GridHelper(60, 60, 0x2f8fdb, 0x16395a); grid.position.y = -0.3;
   grid.material.transparent = true; grid.material.opacity = 0.5; put(grid, XR);
 
@@ -73,35 +73,107 @@
   var wg = new T.BufferGeometry(); wg.setAttribute('position', new T.Float32BufferAttribute(winPos, 3));
   put(new T.Points(wg, new T.PointsMaterial({ color: 0xffc477, size: 0.35, sizeAttenuation: true, transparent: true, opacity: 0.85 })), BASE);
 
-  /* ---- bina ---- */
+  /* ---- villa ---- */
   var W = 10, D = 7, H = 3.2;
-  var plaster = M(0xc4bcae, { roughness: 0.92, transparent: true });
-  var plasterF = M(0xc4bcae, { roughness: 0.92, transparent: true });
-  var concrete = M(0x8b9098, { roughness: 0.85 });
+  var fadeFront = [], garden = [];
+  function FF(mat) { fadeFront.push({ m: mat, b: mat.opacity }); return mat; }   // içeri girince saydamlaşan cephe
+  function GM(mat) { garden.push(mat); return mat; }                              // zeminle birlikte saydamlaşan bahçe
+  var plaster = M(0xe8e4dc, { roughness: 0.85, transparent: true });
+  var plasterF = FF(M(0xece8e0, { roughness: 0.85, transparent: true, opacity: 1 }));
+  var stoneF = FF(M(0x6e675d, { roughness: 0.95, transparent: true, opacity: 1 }));
+  var cladF = FF(M(0xb8693a, { metalness: 0.6, roughness: 0.42, emissive: 0x2a0d00, emissiveIntensity: 0.6, transparent: true, opacity: 1 }));
+  var frameF = FF(M(0x151c27, { metalness: 0.6, roughness: 0.4, transparent: true, opacity: 1 }));
+  var glassF = FF(new T.MeshStandardMaterial({ color: 0x1a1208, emissive: 0xff9a45, emissiveIntensity: 0.55, roughness: 0.08, metalness: 0.3, transparent: true, opacity: 0.42, depthWrite: false }));
+  var glassUp = FF(new T.MeshStandardMaterial({ color: 0x0b1626, emissive: 0x9cc8ff, emissiveIntensity: 0.2, roughness: 0.08, metalness: 0.3, transparent: true, opacity: 0.45, depthWrite: false }));
+  var slab = M(0xe3e6e8, { roughness: 0.6 });
+  var concrete = slab;
   var edgeMat = new T.LineBasicMaterial({ color: 0x4fb3ff, transparent: true, opacity: 0.75 });
   function wall(w, h, d, x, y, z, mat) {
     var m = box(w, h, d, x, y, z, mat, BASE);
     var e = new T.LineSegments(new T.EdgesGeometry(m.geometry), edgeMat); e.position.copy(m.position); put(e, XR);
     return m;
   }
+  // arka ve sol: iki kat boyu beyaz sıva (iç tesisat bu duvarlarda)
   wall(W, 2 * H, 0.25, 0, H, -D / 2, plaster);
+  wall(1.8, H, 0.25, 5.9, H * 1.5, -D / 2, plaster);
   wall(0.25, 2 * H, D, -W / 2, H, 0, plaster);
-  wall(0.25, 2 * H, D, W / 2, H, 0, plasterF);
-  wall(W, 2 * H, 0.25, 0, H, D / 2, plasterF);
   wall(0.15, H, 3.2, -1.4, H * 1.5, -D / 2 + 1.6, plaster);
-  [0, H, 2 * H].forEach(function (y, i) { box(W + 0.5, i === 2 ? 0.4 : 0.3, D + 0.5, 0, y - 0.15, 0, concrete); });
-  box(W + 0.5, 0.6, 0.15, 0, 2 * H + 0.3, D / 2 + 0.18, concrete);
-  box(4.2, 0.18, 1.3, 1.8, H, D / 2 + 0.75, concrete); // balkon
-  var glassWarm = new T.MeshStandardMaterial({ color: 0x2a1a08, emissive: 0xff8a2e, emissiveIntensity: 1.7, roughness: 0.3, transparent: true });
-  var glassCool = new T.MeshStandardMaterial({ color: 0x0b1a2a, emissive: 0x8fc4ff, emissiveIntensity: 1.2, roughness: 0.3, transparent: true });
-  var wins = [];
-  [[-3, 1.6, glassWarm], [1.2, 1.6, glassWarm], [-3, H + 1.6, glassCool], [1.8, H + 1.6, glassWarm]].forEach(function (q) {
-    wins.push(box(1.8, 1.4, 0.06, q[0], q[1], D / 2 + 0.14, q[2], BASE));
+  // zemin kat ön cephe: taş kaplama, bakır kapı, boydan boya cam
+  wall(2.8, H, 0.25, -3.6, H / 2, D / 2, stoneF);
+  wall(1.2, 2.55, 0.12, -1.6, 1.275, D / 2 + 0.05, cladF);
+  wall(1.2, H - 2.55, 0.25, -1.6, 2.55 + (H - 2.55) / 2, D / 2, plasterF);
+  box(6, H - 0.1, 0.05, 2, H / 2, D / 2, glassF, BASE);
+  [-1, 0.5, 2, 3.5, 5].forEach(function (x) { box(0.08, H, 0.12, x, H / 2, D / 2 + 0.03, frameF, BASE); });
+  // zemin kat sağ cephe
+  wall(0.25, H, D, W / 2, H / 2, 0, plasterF);
+  box(0.05, 2.3, 2.6, W / 2 + 0.14, 1.3, 0.4, glassF, BASE);
+  // üst kat: öne ve sağa taşan konsol kütle
+  var ZF = 4.3, XR2 = 6.8;
+  wall(11.8, 0.9, 0.2, 0.9, H + 0.45, ZF, plasterF);
+  box(9.2, 1.8, 0.05, 2.2, H + 1.8, ZF, glassUp, BASE);
+  [-2.4, 0.6, 3.7, 6.8].forEach(function (x) { box(0.08, 1.8, 0.1, x, H + 1.8, ZF + 0.03, frameF, BASE); });
+  wall(2.6, 1.8, 0.2, -3.7, H + 1.8, ZF, cladF);
+  wall(11.8, 0.5, 0.2, 0.9, 2 * H - 0.25, ZF, plasterF);
+  wall(0.2, H, ZF + D / 2, XR2, H * 1.5, (ZF - D / 2) / 2, plasterF);
+  box(0.05, 2.2, 0.7, XR2 + 0.12, H + 1.5, 2.6, glassUp, BASE);
+  wall(0.2, H, ZF - D / 2, -W / 2, H * 1.5, (ZF + D / 2) / 2, plasterF);
+  // döşemeler, saçaklı çatı, bakır saçak bandı
+  box(W + 0.5, 0.3, D + 0.5, 0, -0.15, 0, slab);
+  box(12.3, 0.3, 8.3, 0.9, H - 0.15, 0.4, slab);
+  box(13.2, 0.4, 9.5, 1.0, 2 * H + 0.05, 0.55, slab);
+  var fascia = M(0xc96a2c, { metalness: 0.75, roughness: 0.3, emissive: 0x4a1800, emissiveIntensity: 0.6 });
+  box(13.2, 0.14, 0.06, 1.0, 2 * H - 0.08, 5.32, fascia);
+  box(0.06, 0.14, 9.5, 7.62, 2 * H - 0.08, 0.55, fascia);
+  // saçak altı gömme spotlar
+  var downl = new T.MeshBasicMaterial({ color: 0xffd9a0 });
+  [-3, 0, 3, 6].forEach(function (x) { box(0.25, 0.02, 0.25, x, 2 * H - 0.16, 4.9, downl); });
+
+  /* ---- bahçe, havuz, teras ---- */
+  var lawn = GM(M(0x0f2a1c, { roughness: 1, transparent: true }));
+  var lg = new T.Mesh(new T.PlaneGeometry(26, 22.2), lawn); lg.rotation.x = -Math.PI / 2; lg.position.set(0, -0.305, 1.1); put(lg, BASE);
+  var deck = GM(M(0x5a3a22, { roughness: 0.75, transparent: true }));
+  box(9.4, 0.04, 7.4, 4.1, -0.29, 7.3, deck, BASE);
+  box(6.2, 0.04, 1.2, -1.6, -0.29, 4.2, deck, BASE);
+  var coping = GM(M(0xd9d6cf, { roughness: 0.7, transparent: true }));
+  var PX0 = 0.6, PX1 = 7.6, PZ0 = 5.6, PZ1 = 9.0, PCX = (PX0 + PX1) / 2, PCZ = (PZ0 + PZ1) / 2;
+  box(PX1 - PX0 + 0.6, 0.06, 0.3, PCX, -0.22, PZ0 - 0.15, coping, BASE);
+  box(PX1 - PX0 + 0.6, 0.06, 0.3, PCX, -0.22, PZ1 + 0.15, coping, BASE);
+  box(0.3, 0.06, PZ1 - PZ0, PX0 - 0.15, -0.22, PCZ, coping, BASE);
+  box(0.3, 0.06, PZ1 - PZ0, PX1 + 0.15, -0.22, PCZ, coping, BASE);
+  var poolTile = GM(M(0x1f6f9a, { roughness: 0.35, emissive: 0x06324a, emissiveIntensity: 0.8, transparent: true }));
+  box(PX1 - PX0, 0.06, PZ1 - PZ0, PCX, -1.6, PCZ, poolTile, BASE);
+  box(PX1 - PX0, 1.35, 0.06, PCX, -0.93, PZ0, poolTile, BASE);
+  box(PX1 - PX0, 1.35, 0.06, PCX, -0.93, PZ1, poolTile, BASE);
+  box(0.06, 1.35, PZ1 - PZ0, PX0, -0.93, PCZ, poolTile, BASE);
+  box(0.06, 1.35, PZ1 - PZ0, PX1, -0.93, PCZ, poolTile, BASE);
+  var water = GM(new T.MeshStandardMaterial({ color: 0x0a4a66, emissive: 0x19a8d8, emissiveIntensity: 0.9, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.88 }));
+  var wm = new T.Mesh(new T.PlaneGeometry(PX1 - PX0, PZ1 - PZ0), water); wm.rotation.x = -Math.PI / 2; wm.position.set(PCX, -0.25, PCZ); put(wm, BASE);
+  var poolLight = new T.PointLight(0x37d0ff, 1.3, 9, 1.8); poolLight.position.set(PCX, 0.25, PCZ); put(poolLight, BASE);
+  // şezlonglar
+  var cushion = M(0xe9e4da, { roughness: 0.9 });
+  [2.6, 4.6].forEach(function (x) {
+    box(0.75, 0.14, 1.3, x, -0.12, 10.15, cushion, BASE);
+    var bk = box(0.75, 0.1, 0.6, x, 0.08, 10.85, cushion, BASE); bk.rotation.x = 0.6;
   });
-  wins.push(box(1.0, 2.1, 0.06, 3.7, 1.05, D / 2 + 0.14, M(0x3b2a1e, { roughness: 0.6, transparent: true }), BASE));
-  [[1.6, 0, -1.6], [1.6, H, 1.2]].forEach(function (q) {
-    var m = box(0.06, 1.4, 1.6, W / 2 + 0.14, q[1] + 1.6, q[2], glassWarm, BASE); wins.push(m);
+  // basamak taşları: bahçe kapısından ön kapıya
+  var stepM = GM(M(0x9a958c, { roughness: 0.9, transparent: true }));
+  [[-3, 11.4], [-2.85, 10.2], [-2.65, 9.0], [-2.4, 7.8], [-2.1, 6.6], [-1.85, 5.4]].forEach(function (q) { box(1.0, 0.04, 0.6, q[0], -0.28, q[1], stepM, BASE); });
+  // bahçe duvarı
+  var wallStone = M(0x4f4a44, { roughness: 0.95 });
+  box(9, 0.9, 0.3, -8.5, 0.15, 12.2, wallStone, BASE); box(15, 0.9, 0.3, 5.5, 0.15, 12.2, wallStone, BASE);
+  box(0.3, 0.9, 22.2, -13, 0.15, 1.1, wallStone, BASE); box(0.3, 0.9, 22.2, 13, 0.15, 1.1, wallStone, BASE);
+  // ağaçlar
+  var trunkM = M(0x3a2a1e, { roughness: 1 }), leafM = M(0x1d4a2c, { roughness: 0.9, flatShading: true }), cypM = M(0x163a24, { roughness: 0.9, flatShading: true });
+  var trunkG = new T.CylinderGeometry(0.12, 0.18, 1.8, 6), crownG = new T.IcosahedronGeometry(1.4, 0), cypG = new T.ConeGeometry(0.55, 4.2, 7);
+  [[-9, 6, 1.1], [-11, -2, 1.25], [10.5, 1, 1.15], [11, 9.5, 0.95], [-8, -7, 1.3], [5.5, -7.5, 1.2]].forEach(function (q) {
+    var tr = new T.Mesh(trunkG, trunkM); tr.position.set(q[0], 0.6, q[1]); put(tr, BASE);
+    var cr = new T.Mesh(crownG, leafM); cr.position.set(q[0], 2.2 * q[2], q[1]); cr.scale.setScalar(q[2]); cr.rotation.y = q[0]; put(cr, BASE);
   });
+  [[-7, 10.8], [-6, 10.9], [12, 6], [12.2, 4.4]].forEach(function (q) { var c = new T.Mesh(cypG, cypM); c.position.set(q[0], 1.8, q[1]); put(c, BASE); });
+  // yol boyu aydınlatma babaları
+  var bollM = GM(new T.MeshStandardMaterial({ color: 0x2a2015, emissive: 0xffc477, emissiveIntensity: 1.6, transparent: true }));
+  [[-3.7, 11], [-3.6, 8.6], [-3.3, 6.2], [-0.2, 10.6], [8.4, 11.2]].forEach(function (q) { box(0.12, 0.5, 0.12, q[0], -0.05, q[1], bollM, BASE); });
+  var gl = new T.PointLight(0xffb466, 0.7, 7, 1.8); gl.position.set(-2.8, 0.7, 8); put(gl, BASE);
 
   // iç mekan
   var white = M(0xe6ecf1, { roughness: 0.5 }), tile = M(0x9fb3c2, { roughness: 0.4 });
@@ -135,10 +207,11 @@
   var supLow = path([[-9, -0.25, ZP], [-4.6, -0.25, ZP], [-4.6, 1.05, ZP], [-3, 1.05, ZP], [-3, 1.0, -3.0]]);
   var heatGo = path([[-0.5, 1.5, ZP], [-0.5, 0.3, ZP], [2.0, 0.3, ZP], [2.0, 0.45, -3.22]]);
   var heatBack = path([[3.6, 0.45, -3.22], [3.6, 0.18, ZP], [-0.3, 0.18, ZP], [-0.3, 1.5, ZP]]);
-  var drain = path([[-4.25, H + 0.15, -1.3], [-4.7, H + 0.15, -1.3], [-4.7, -0.75, -1.3], [-4.7, -0.75, 6.8], [-4.7, -1.1, 9.6]]);
+  var drain = path([[-4.25, H + 0.15, -1.3], [-4.7, H + 0.15, -1.3], [-4.7, -0.75, -1.3], [-4.7, -0.75, 13.2], [-4.7, -1.1, 15.6]]);
   tube(supTop, 0.07, copper); tube(supLow, 0.07, copper);
   tube(heatGo, 0.06, hot); tube(heatBack, 0.06, cold);
   tube(drain, 0.12, pvc);
+  var drainL = drain.getLength();
   box(0.22, 0.22, 0.22, -4.6, 1.8, ZP, M(0xd9a441, { metalness: 0.8, roughness: 0.25 })); // vana
 
   var drop = new T.SphereGeometry(0.045, 8, 6);
@@ -147,7 +220,7 @@
     return { p: p, n: n, m: m, s: speed };
   }
   var flows = [flow(supTop, 80, 0x7fe0ff, 0.05), flow(supLow, 45, 0x7fe0ff, 0.07),
-    flow(heatGo, 30, 0xff7a4a, 0.08), flow(heatBack, 30, 0x6fb0ff, 0.08), flow(drain, 26, 0x8a7a64, 0.035)];
+    flow(heatGo, 30, 0xff7a4a, 0.08), flow(heatBack, 30, 0x6fb0ff, 0.08), flow(drain, 36, 0x8a7a64, 0.025)];
 
   /* ---- kaçak ---- */
   var LEAK = new T.Vector3(-3.4, H + 1.0, ZP);
@@ -203,6 +276,8 @@
     var w = film.clientWidth, h = window.innerHeight;
     R1.setSize(w, h, false); if (R2) R2.setSize(w, h, false);
     cam.aspect = w / h; cam.fov = w / h < 0.9 ? 52 : 38; cam.updateProjectionMatrix();
+    // dikey ekranda villa ortada dursun (yazı altta)
+    if (w / h < 0.9) { KEYS[0].p.set(13, 7.5, 27); KEYS[0].t.set(1.2, 1.6, 2); } else { KEYS[0].p.set(15, 5.5, 22); KEYS[0].t.set(-5.5, 3.4, 0); }
   }
   size(); addEventListener('resize', size);
 
@@ -234,11 +309,12 @@
 
     // cephe ve zemin saydamlığı
     var inside = clamp((s - 0.25) / 0.5, 0, 1) * (1 - clamp((s - 3.4) / 0.5, 0, 1));
-    plasterF.opacity = 1 - inside * 0.94; plasterF.depthWrite = plasterF.opacity > 0.9;
-    wins.forEach(function (w) { w.material.opacity = 1 - inside * 0.9; });
+    fadeFront.forEach(function (f) { f.m.opacity = f.b * (1 - inside * 0.93); f.m.depthWrite = f.b > 0.9 && f.m.opacity > 0.9; });
     plaster.opacity = 1 - bump(s, 2, 0.8) * 0.5;
     groundMat.opacity = 1 - bump(s, 2, 0.75) * 0.85; groundMat.depthWrite = groundMat.opacity > 0.9;
     roadMat.opacity = groundMat.opacity; roadMat.depthWrite = groundMat.depthWrite;
+    garden.forEach(function (m) { m.opacity = (m === water ? 0.88 : 1) * groundMat.opacity; m.depthWrite = groundMat.depthWrite; });
+    water.emissiveIntensity = 0.8 + Math.sin(t * 1.7) * 0.12 + Math.sin(t * 3.1) * 0.06;
     pvc.opacity = 0.55 + bump(s, 2, 0.8) * 0.45;
     rainMat.opacity = 0.7 * (1 - clamp(s / 0.7, 0, 1)) + 0.5 * clamp((s - 3.3) / 0.7, 0, 1);
 
@@ -263,7 +339,7 @@
       }
       fl.m.instanceMatrix.needsUpdate = true;
     });
-    var ru = 0.32 + ((t * 0.035) % 0.6);
+    var ru = (5 + ((t * 0.6) % 10)) / drainL;
     drain.getPointAt(ru, robot.position); var tan = drain.getTangentAt(ru);
     robot.quaternion.setFromUnitVectors(XAX, tan);
     beam.material.opacity = 0.08 + 0.2 * bump(s, 2, 0.9);
