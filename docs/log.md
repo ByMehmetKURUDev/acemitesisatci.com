@@ -16,3 +16,7 @@ Append-only. Newest entries at the bottom.
 ## [2026-12-22] update | Reklam filmindeki logo
 
 - Yeni sayfa: [[logo]]. Menü logosu ve simgeler değişti (`1c21592`).
+
+## [2026-12-22] update | Logo düğme renginde
+
+- [[logo]]: zemin `#b9561b`, yazı beyaz; simgeler aynı (`253c912`).
