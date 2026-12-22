@@ -55,9 +55,7 @@
     function load3d() {
       if (loaded) return; loaded = true;
       evs.forEach(function (e) { removeEventListener(e, load3d); });
-      var t = document.createElement('script'); t.src = film.dataset.three;
-      t.onload = function () { var f = document.createElement('script'); f.src = film.dataset.film; document.body.appendChild(f); };
-      document.body.appendChild(t);
+      var f = document.createElement('script'); f.src = film.dataset.film; document.body.appendChild(f); // three.js'i film.js yükler
     }
     evs.forEach(function (e) { addEventListener(e, load3d, { passive: true }); });
     api.onStage(0);

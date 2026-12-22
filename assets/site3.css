@@ -223,3 +223,11 @@ body:not(.in-film) .topnav{background:rgba(6,15,28,.9);backdrop-filter:blur(10px
 @media (max-width:820px){.rail button{min-height:24px;min-width:24px;justify-content:flex-end}}
 /* hız: ekran dışındaki bölümler görünene kadar çizilmez */
 main>.sec,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* gerçekçi kareler aydınlık olabildiği için üstteki yazılara gölge ve kenar karartması */
+.vignette{background:radial-gradient(ellipse at 60% 45%,transparent 45%,rgba(3,8,16,.7)),linear-gradient(90deg,rgba(4,10,20,.82) 0,rgba(4,10,20,.46) 38%,transparent 64%),linear-gradient(270deg,rgba(4,10,20,.6) 0,transparent 16%),linear-gradient(rgba(4,10,20,.6) 0,transparent 16%)}
+.rail button{color:#c2d3e4}
+.chap h1,.chap h2,.chap .kick,.chap p,.rail button,.sound,.scrollhint{text-shadow:0 1px 14px rgba(3,8,16,.6)}
+.sound,.scrollhint{color:#d5e2ee}
+@media (max-width:820px){.vignette{background:linear-gradient(rgba(4,10,20,.62) 0,transparent 20%),linear-gradient(transparent 26%,rgba(4,10,20,.9) 74%)}}
+@media (max-width:820px){.chap .kick{line-height:1.45;color:#c9ecff}}

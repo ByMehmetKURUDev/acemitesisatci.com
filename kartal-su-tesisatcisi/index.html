@@ -248,6 +248,14 @@ body:not(.in-film) .topnav{background:rgba(6,15,28,.9);backdrop-filter:blur(10px
 @media (max-width:820px){.rail button{min-height:24px;min-width:24px;justify-content:flex-end}}
 /* hız: ekran dışındaki bölümler görünene kadar çizilmez */
 main>.sec,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* gerçekçi kareler aydınlık olabildiği için üstteki yazılara gölge ve kenar karartması */
+.vignette{background:radial-gradient(ellipse at 60% 45%,transparent 45%,rgba(3,8,16,.7)),linear-gradient(90deg,rgba(4,10,20,.82) 0,rgba(4,10,20,.46) 38%,transparent 64%),linear-gradient(270deg,rgba(4,10,20,.6) 0,transparent 16%),linear-gradient(rgba(4,10,20,.6) 0,transparent 16%)}
+.rail button{color:#c2d3e4}
+.chap h1,.chap h2,.chap .kick,.chap p,.rail button,.sound,.scrollhint{text-shadow:0 1px 14px rgba(3,8,16,.6)}
+.sound,.scrollhint{color:#d5e2ee}
+@media (max-width:820px){.vignette{background:linear-gradient(rgba(4,10,20,.62) 0,transparent 20%),linear-gradient(transparent 26%,rgba(4,10,20,.9) 74%)}}
+@media (max-width:820px){.chap .kick{line-height:1.45;color:#c9ecff}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Plumber", "name": "Tesisatçı Nusret", "url": "https://acemitesisatci.com/", "telephone": "+905413541563", "email": "vatankulunusret@gmail.com", "areaServed": ["Ümraniye", "Maltepe", "Pendik", "Kadıköy", "Sancaktepe", "Kartal", "Tuzla", "Çekmeköy", "Ataşehir", "Sultanbeyli", "Üsküdar", "Beykoz", "Şile", "Adalar"], "slogan": "Başın düştü mü dara, Tesisatçı Nusret'i ara!", "knowsAbout": ["Su kaçağı tespiti", "Tıkanıklık açma", "Kameralı gider kontrolü", "Tesisat yenileme", "Petek temizliği", "Musluk ve batarya", "Klozet ve rezervuar", "Şofben ve termosifon"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kartal'de hangi mahallelere geliyorsunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Yakacık, Soğanlık, Kordonboyu, Atalar, Cevizli, Topselvi, Uğur Mumcu, Esentepe başta olmak üzere Kartal'nin tüm mahallelerine geliyoruz."}}, {"@type": "Question", "name": "Kartal'de su kaçağı tespiti nasıl yapılıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Termal kamera ve akustik dinleme cihazıyla kaçağın yerini buluyoruz, yalnızca o noktayı açıyoruz."}}, {"@type": "Question", "name": "Fiyatı ne zaman öğrenirim?", "acceptedAnswer": {"@type": "Answer", "text": "Sorunu WhatsApp'tan fotoğrafla gönderirseniz kabaca söyleriz; kesin fiyatı usta yerinde baktıktan sonra, işe başlamadan önce veririz."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://acemitesisatci.com/"}, {"@type": "ListItem", "position": 2, "name": "Kartal su tesisatçısı", "item": "https://acemitesisatci.com/kartal-su-tesisatcisi/"}]}</script>
 </head>
@@ -335,6 +343,6 @@ main>.sec,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
  </div>
 </footer>
 <div class="bar"><a class="btn" href="tel:+905413541563"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Hemen ara</a><a class="btn ghost" href="https://wa.me/905413541563"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
-<script src="/assets/gsap.min.js?v=47da594c" defer></script><script src="/assets/ScrollTrigger.min.js?v=ba1fa78e" defer></script><script src="/assets/lenis.min.js?v=79e3a064" defer></script><script src="/assets/site3.js?v=482b8b87" defer></script>
+<script src="/assets/gsap.min.js?v=47da594c" defer></script><script src="/assets/ScrollTrigger.min.js?v=ba1fa78e" defer></script><script src="/assets/lenis.min.js?v=79e3a064" defer></script><script src="/assets/site3.js?v=60db9c29" defer></script>
 </body>
 </html>
