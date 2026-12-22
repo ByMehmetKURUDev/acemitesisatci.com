@@ -12,3 +12,7 @@ Append-only. Newest entries at the bottom.
   and `.claude/scripts/docs-lint.py`
 
 - Büyüyen kipte başladı. İlk sayfalar: [[film]], [[yayin]]. Notların sitede açılmaması için `_redirects` eklendi.
+
+## [2026-12-22] update | Reklam filmindeki logo
+
+- Yeni sayfa: [[logo]]. Menü logosu ve simgeler değişti (`1c21592`).

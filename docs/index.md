@@ -23,6 +23,7 @@ Henüz sayfa yok.
 ## subsystems
 
 - [[film]]: kaydırmalı villa filmi, kareler ve canlı röntgen
+- [[logo]]: menü logosu, sekme ve telefon simgeleri
 
 ## decisions
 
