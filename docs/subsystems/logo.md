@@ -8,7 +8,7 @@ sources:
   - code: assets/logo.svg
   - code: assets/site3.css
   - code: favicon.svg
-verified_at: 253c912
+verified_at: 818c48a
 ---
 
 # Logo ve simgeler
