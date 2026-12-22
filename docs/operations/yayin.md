@@ -7,7 +7,7 @@ sources:
   - code: _headers
   - code: _redirects
   - code: index.html
-verified_at: 273981e
+verified_at: 2236ac4
 ---
 
 # Yayın, geri dönüş ve önbellek
