@@ -20,3 +20,7 @@ Append-only. Newest entries at the bottom.
 ## [2026-12-22] update | Logo düğme renginde
 
 - [[logo]]: zemin `#b9561b`, yazı beyaz; simgeler aynı (`253c912`).
+
+## [2026-12-22] update | Logo iki renk ve başlıkla hizalı
+
+- [[logo]]: "ACEMİ" `#b9561b`, "TESİSATÇI" beyaz, zemin yok; sol kenar başlıkla aynı hizada.

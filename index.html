@@ -46,9 +46,10 @@ em{font-family:var(--fe);font-style:italic;font-weight:400;letter-spacing:-.01em
 .ln>span{display:inline-block}
 
 /* nav */
-.topnav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(4vw,18px);background:linear-gradient(rgba(6,15,28,.75),rgba(6,15,28,0));backdrop-filter:blur(2px)}
+.topnav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(4vw,18px) 14px var(--sol,max(5vw,22px));background:linear-gradient(rgba(6,15,28,.75),rgba(6,15,28,0));backdrop-filter:blur(2px)}
+body:has(.dhero){--sol:max(5vw,22px,calc((100% - 1280px)/2))}
 .logo{display:block;flex:none;margin:-6px 0}
-.logo img{display:block;width:102px;height:52px}
+.logo img{display:block;width:106px;height:52px}
 .topnav .links{display:flex;gap:22px;margin-left:auto}
 .topnav .links a{text-decoration:none;font-size:14px;color:#b6cbe0;position:relative}
 .topnav .links a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ice);transition:right .35s cubic-bezier(.2,.7,.2,1)}
@@ -264,7 +265,7 @@ main>.sec,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <nav class="topnav" aria-label="Ana menü">
- <a class="logo" href="/"><img src="/assets/logo.svg?v=09fb5add" width="102" height="52" alt="Acemi Tesisatçı"></a>
+ <a class="logo" href="/"><img src="/assets/logo.svg?v=61a1f910" width="106" height="52" alt="Acemi Tesisatçı"></a>
  <div class="links"><a href="#hizmetler">Hizmetler</a><a href="#bolgeler">İlçeler</a><a href="#usta">Usta</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></div>
  <a class="btn sm" href="tel:+905413541563"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Hemen ara</a>
 </nav>

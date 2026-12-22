@@ -19,9 +19,10 @@ em{font-family:var(--fe);font-style:italic;font-weight:400;letter-spacing:-.01em
 .ln>span{display:inline-block}
 
 /* nav */
-.topnav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(4vw,18px);background:linear-gradient(rgba(6,15,28,.75),rgba(6,15,28,0));backdrop-filter:blur(2px)}
+.topnav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(4vw,18px) 14px var(--sol,max(5vw,22px));background:linear-gradient(rgba(6,15,28,.75),rgba(6,15,28,0));backdrop-filter:blur(2px)}
+body:has(.dhero){--sol:max(5vw,22px,calc((100% - 1280px)/2))}
 .logo{display:block;flex:none;margin:-6px 0}
-.logo img{display:block;width:102px;height:52px}
+.logo img{display:block;width:106px;height:52px}
 .topnav .links{display:flex;gap:22px;margin-left:auto}
 .topnav .links a{text-decoration:none;font-size:14px;color:#b6cbe0;position:relative}
 .topnav .links a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ice);transition:right .35s cubic-bezier(.2,.7,.2,1)}

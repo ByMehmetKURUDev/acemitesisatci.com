@@ -13,18 +13,24 @@ verified_at: 253c912
 
 # Logo ve simgeler
 
-Menüde reklam filminin sonundaki "Acemi Tesisatçı" logosu durur (`index.html:267`). Site
+Menüde reklam filminin sonundaki "Acemi Tesisatçı" logosu durur (`index.html:268`). Site
 sahibi bunu önceki borudan N harfi logosuna tercih etti. Metinlerde ustanın adı
 "Tesisatçı Nusret" olarak kalır.
 
 | Parça | Dosya |
 |---|---|
-| Menü logosu, 102×52 | `assets/logo.svg`, ölçüsü `assets/site3.css:24` |
+| Menü logosu, 106×52 | `assets/logo.svg`, ölçüsü `assets/site3.css:25` |
 | Sekme simgesi | `favicon.svg`, `favicon.ico` (16, 32, 48) |
 | Telefon simgeleri | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
 
-Logo ve simgelerin zemini düğmelerle aynı renktir: `#b9561b` (`assets/site3.css:29`), yazı
-beyazdır. Bunu site sahibi istedi. Düğme rengi değişirse logo ve simgeler de değişmelidir.
+Logonun zemini yoktur: "ACEMİ" düğme renginde (`#b9561b`, `assets/site3.css:30`), "TESİSATÇI"
+beyazdır. Bunu site sahibi istedi; tamamı bakır zeminli sürümü beğenmedi. Simgelerin zemini
+`#b9561b`, harfi beyazdır. Düğme rengi değişirse logo ve simgeler de değişmelidir.
+
+Logonun sol kenarı başlığın sol kenarıyla aynı hizadadır. Menünün sol boşluğu `--sol`
+değişkenidir (`assets/site3.css:22`); ilçe sayfalarında 1280 piksellik ortalı alana uyar.
+
+> ⚠️ `assets/logo.svg` içinde kenar boşluğu bırakma, yoksa hiza kayar. Başlığın sol boşluğu değişirse `--sol` da değişmelidir.
 
 Simgelerde yalnız beyaz A vardır, çünkü logonun tamamı 16 pikselde okunmaz.
 
