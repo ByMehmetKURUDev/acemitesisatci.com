@@ -10,7 +10,8 @@ sources:
   - code: _headers
   - code: llms.txt
   - code: index.html
-verified_at: c877a44
+  - code: assets/site3.js
+verified_at: a2c5408
 ---
 
 # Ajan tabanlı tarama ve PageSpeed
@@ -37,7 +38,13 @@ yüklenir, manifest de ayrı dosya yerine sayfaya gömülüdür (`data:` adresi)
 `*-tr-*.woff2` dosyaları yalnız ğ, Ğ, İ, ş, Ş, ₺ taşır (toplam 9 KB) ve büyük `latin-ext` dosyalarından
 `pyftsubset --layout-features='*'` ile kesilmiştir. Büyük dosyalar yalnız başka bir harf geçerse iner.
 
+Ziyaretçi sayacını (Cloudflare Web Analytics) `assets/site3.js` ilk etkileşimde ya da 10 saniye sonra
+yükler. Cloudflare panelinde kip "Enable with JS Snippet installation" olmalıdır. "Enable" kipinde
+Cloudflare aynı betiği HTML'e kendi ekler ve zincir uzar; kod bunu görürse ikinci kez yüklemez.
+
 ## Tuzaklar
+
+> ⚠️ Yerelde temiz çıkan zincir canlıda uzunsa önce canlı HTML'e bak: Cloudflare depoda olmayan betik ekleyebilir. `no-transform` ile engelleme, Cloudflare o zaman sıkıştırmayı da bırakır.
 
 > ⚠️ Yeni bir yazı tipi ya da ağırlık dosyası eklenirse `<head>` içine `preload` satırı da eklenir. Eklenmezse dosya geç keşfedilir ve zincir geri gelir.
 

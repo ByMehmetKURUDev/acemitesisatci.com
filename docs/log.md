@@ -36,3 +36,7 @@ Append-only. Newest entries at the bottom.
 ## [2026-12-23] update | Kritik istek zinciri
 
 - [[ajan-taramasi]]: Türkçe harfler küçük yazı tipi dosyalarına ayrıldı, manifest sayfaya gömüldü; zincirde yalnız HTML kaldı.
+
+## [2026-12-23] update | Sayaç geç yükleniyor, ilçe ekleri
+
+- [[ajan-taramasi]]: Cloudflare sayacı kritik zincirden çıkarıldı (panel ayarı gerekir). Kartal, Pendik ve Kadıköy sayfalarında Türkçe ekler düzeltildi.
