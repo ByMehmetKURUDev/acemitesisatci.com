@@ -9,7 +9,8 @@ sources:
   - code: .well-known/agent-skills/anadolu-yakasi-su-tesisatcisi/SKILL.md
   - code: _headers
   - code: llms.txt
-verified_at: c060cee
+  - code: index.html
+verified_at: c877a44
 ---
 
 # Ajan tabanlı tarama ve PageSpeed
@@ -27,7 +28,20 @@ denetimi bu sitede sayıma girmez.
 Lighthouse 13.9.1 ile yerelde ana sayfa ve altı ilçe sayfası, mobil ve masaüstünde: bütün
 kategoriler 100, ajan taraması 4/4 (2026-12-23).
 
+## Kritik istek zinciri
+
+Sayfa HTML dışında hiçbir dosyayı zincirleme beklemez, bu yüzden "maksimum kritik yol gecikmesi"
+yalnız HTML'in süresidir. Bunu iki şey sağlar: ilk ekranın altı yazı tipi `<head>` içinde önceden
+yüklenir, manifest de ayrı dosya yerine sayfaya gömülüdür (`data:` adresi).
+
+`*-tr-*.woff2` dosyaları yalnız ğ, Ğ, İ, ş, Ş, ₺ taşır (toplam 9 KB) ve büyük `latin-ext` dosyalarından
+`pyftsubset --layout-features='*'` ile kesilmiştir. Büyük dosyalar yalnız başka bir harf geçerse iner.
+
 ## Tuzaklar
+
+> ⚠️ Yeni bir yazı tipi ya da ağırlık dosyası eklenirse `<head>` içine `preload` satırı da eklenir. Eklenmezse dosya geç keşfedilir ve zincir geri gelir.
+
+> ⚠️ `site.webmanifest` değişirse 7 sayfadaki gömülü kopya da yenilenir. Gömülü kopyada bütün adresler tam yazılır, göreli yol `data:` içinde çalışmaz.
 
 > ⚠️ Katalog silinirse denetim "uygulanamaz" olmaz, kalır. Site eksik dosyada ana sayfayı 200 ile döndürür ve Lighthouse bunu bozuk JSON sayar.
 

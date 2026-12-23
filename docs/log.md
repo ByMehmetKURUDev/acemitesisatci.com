@@ -32,3 +32,7 @@ Append-only. Newest entries at the bottom.
 ## [2026-12-23] update | Ajan taraması 4/4
 
 - Yeni sayfa: [[ajan-taramasi]]. Ajan kataloğu ve beceri dosyası eklendi; HTML ve film değişmedi.
+
+## [2026-12-23] update | Kritik istek zinciri
+
+- [[ajan-taramasi]]: Türkçe harfler küçük yazı tipi dosyalarına ayrıldı, manifest sayfaya gömüldü; zincirde yalnız HTML kaldı.
