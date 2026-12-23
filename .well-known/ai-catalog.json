@@ -1,0 +1,24 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Tesisatçı Nusret",
+    "identifier": "acemitesisatci.com",
+    "documentationUrl": "https://acemitesisatci.com/llms.txt",
+    "logoUrl": "https://acemitesisatci.com/icon-512.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:acemitesisatci.com:anadolu-yakasi-su-tesisatcisi:skill",
+      "type": "application/agent-skills+md",
+      "url": "https://acemitesisatci.com/.well-known/agent-skills/anadolu-yakasi-su-tesisatcisi/SKILL.md",
+      "displayName": "Anadolu yakasında su tesisatçısına ulaşma",
+      "description": "Tesisatçı Nusret'in hizmetleri, hizmet verdiği ilçeler ve telefon ile WhatsApp bilgileri.",
+      "representativeQueries": [
+        "Ümraniye'de su kaçağını kırmadan bulan tesisatçı var mı?",
+        "Kadıköy'de tıkalı gideri açacak usta arıyorum",
+        "Anadolu yakasında petek temizliği yapan tesisatçının telefonu nedir?"
+      ],
+      "tags": ["su tesisatçısı", "İstanbul", "Anadolu yakası"]
+    }
+  ]
+}
