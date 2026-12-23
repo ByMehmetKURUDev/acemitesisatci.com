@@ -24,6 +24,7 @@ Henüz sayfa yok.
 
 - [[film]]: kaydırmalı villa filmi, kareler ve canlı röntgen
 - [[logo]]: menü logosu, sekme ve telefon simgeleri
+- [[ajan-taramasi]]: PageSpeed 100, ajan kataloğu ve 4/4 denetimi
 
 ## decisions
 

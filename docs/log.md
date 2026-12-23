@@ -28,3 +28,7 @@ Append-only. Newest entries at the bottom.
 ## [2026-12-23] update | Mobilde ses düğmesi çakışması
 
 - [[film]]: düğme mobilde yalnız simge, kısa ekranlarda giriş yazısı sıkışır (`26c2574`); iki yeni tuzak.
+
+## [2026-12-23] update | Ajan taraması 4/4
+
+- Yeni sayfa: [[ajan-taramasi]]. Ajan kataloğu ve beceri dosyası eklendi; HTML ve film değişmedi.

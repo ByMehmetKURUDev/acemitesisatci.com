@@ -127,6 +127,7 @@ change this definition, fix the pathspec in
 |---|---|
 | `assets/film.js`, `assets/site3.js`, `assets/film/` | [[film]] |
 | `_headers`, `_redirects`, yayın yöntemi | [[yayin]] |
+| `.well-known/`, `llms.txt` | [[ajan-taramasi]] |
 
 **Rhythm**: run `/docs-sync` right after a deploy or a release -- the moments when
 changes pile up. Do not wait to be asked.
