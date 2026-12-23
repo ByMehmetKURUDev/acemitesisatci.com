@@ -148,4 +148,15 @@
     gain.gain.setTargetAtTime(soundOn ? 0.05 : 0, ac.currentTime, 0.4);
     btn.setAttribute('aria-pressed', soundOn); btn.querySelector('span').textContent = soundOn ? 'Ses açık' : 'Ses kapalı';
   });
+
+  /* ---- Cloudflare Web Analytics: ilk etkileşimde ya da 10 sn sonra yüklenir, açılışın kritik zincirine girmez.
+     Cloudflare otomatik eklemişse (panel ayarı "Enable") ikinci kez yüklenmez. ---- */
+  var sayacEv = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'], sayacT = setTimeout(sayac, 10000);
+  function sayac() {
+    clearTimeout(sayacT); sayacEv.forEach(function (e) { removeEventListener(e, sayac); });
+    if (location.hostname.indexOf('acemitesisatci.com') < 0 || document.querySelector('script[src*="cloudflareinsights.com"]')) return;
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token":"b2adc24d994e45068bbaf5eb5a0f197f"}'); document.body.appendChild(s);
+  }
+  sayacEv.forEach(function (e) { addEventListener(e, sayac, { passive: true }); });
 })();
