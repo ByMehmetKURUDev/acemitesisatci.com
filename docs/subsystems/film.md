@@ -2,13 +2,13 @@
 title: Kaydırmalı villa filmi
 type: subsystem
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - code: assets/film.js
   - code: assets/site3.js
   - code: assets/film
   - code: index.html
-verified_at: 273981e
+verified_at: 26c2574
 ---
 
 # Kaydırmalı villa filmi
@@ -33,5 +33,9 @@ cihazlarda vardır.
 > ⚠️ `aim` (`assets/film.js:308`) görüş açısını karenin ekrana kırpılmasına göre daraltır. Fotoğrafın çizim ölçüsünü ya da yakınlaştırmasını değiştiren, burayı da değiştirmeli.
 
 > ⚠️ `assets/film.js`, `site3.js` ve HTML dosyaları üretilmiş çıktıdır. Kaynak ve üretici (`build3.py`) bu depoda değil, proje dosyalarındaki `site-taslak/build3-gercek` klasöründedir. Burada elle yapılan değişiklik sonraki üretimde kaybolur.
+
+> ⚠️ Mobilde bölüm yazıları alta sabittir ve yukarı doğru uzar; ses düğmesi ise üstte sabittir (`index.html:224`). Metin uzarsa ya da ekran kısalırsa yazı düğmeye çarpar. Düğme bu yüzden 820 px ve altında yalnız simgedir, kısa ekranlarda da ilk bölüm sıkışır (`index.html:262`). Giriş metnini ya da yazı boyutunu değiştiren, 320–430 px genişlikte ve 568–667 px yükseklikte de bakmalı.
+
+> ⚠️ Üreticinin bütün çıktısı depoya kopyalanmaz: oradaki logo, simge, poster ve film kareleri yayındakilerle aynı değildir. Yalnız değişen satırlar taşınır ve aynı satırlar üreticinin kaynağına da yazılır.
 
 Yayın adımları: [[yayin]].

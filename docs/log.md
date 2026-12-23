@@ -24,3 +24,7 @@ Append-only. Newest entries at the bottom.
 ## [2026-12-22] update | Logo iki renk ve başlıkla hizalı
 
 - [[logo]]: "ACEMİ" `#b9561b`, "TESİSATÇI" beyaz, zemin yok; sol kenar başlıkla aynı hizada.
+
+## [2026-12-23] update | Mobilde ses düğmesi çakışması
+
+- [[film]]: düğme mobilde yalnız simge, kısa ekranlarda giriş yazısı sıkışır (`26c2574`); iki yeni tuzak.
